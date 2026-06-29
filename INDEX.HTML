@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>E7 Mobile Kilinochchi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* SPLASH */
+#splash{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#00ffcc;
+animation:zoom 2s infinite;
+text-align:center;
+}
+
+@keyframes zoom{
+0%{transform:scale(0.8);opacity:0.5;}
+50%{transform:scale(1.1);opacity:1;}
+100%{transform:scale(0.8);opacity:0.5;}
+}
+
+/* PAGES */
+.page{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:100%;
+background:black;
+transition:0.5s;
+overflow:auto;
+padding-bottom:120px;
+}
+
+.page.active{
+left:0;
+}
+
+/* PRODUCTS */
+.product{
+margin:10px;
+padding:12px;
+background:#111;
+border-radius:10px;
+box-shadow:0 0 8px #00ffcc;
+cursor:pointer;
+}
+
+.product:active{transform:scale(0.95);}
+
+/* BOTTOM */
+.bottom{
+position:fixed;
+bottom:0;
+width:100%;
+background:#111;
+padding:10px;
+box-shadow:0 -2px 10px #00ffcc;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+margin-top:6px;
+font-weight:bold;
+}
+
+.shop{background:#25D366;}
+.bank{background:#00ffcc;}
+
+input{
+width:100%;
+padding:10px;
+margin-top:6px;
+border-radius:6px;
+border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+<div class="logo">E7 MOBILE<br>KILINOCHCHI</div>
+<p>Loading...</p>
+</div>
+
+<!-- PAGE 1 PRODUCTS -->
+<div class="page active" id="page1">
+
+<div class="product" onclick="select('iPhone 5s',6000)">iPhone 5s<br>64GB<br>LKR 6,000</div>
+
+<div class="product" onclick="select('iPhone 6s Plus',10500)">iPhone 6s Plus<br>128GB<br>LKR 10,500</div>
+
+<div class="product" onclick="select('iPhone 7',10500)">iPhone 7<br>128GB<br>LKR 10,500</div>
+
+<div class="product" onclick="select('iPhone 7 Plus',20500)">iPhone 7 Plus<br>128GB<br>LKR 20,500</div>
+
+<div class="product" onclick="select('iPhone 8',16500)">iPhone 8<br>128GB<br>LKR 16,500</div>
+
+<div class="product" onclick="select('iPhone 8 Plus',28500)">iPhone 8 Plus<br>256GB<br>LKR 28,500</div>
+
+<div class="product" onclick="select('iPhone Xs Max',28500)">iPhone Xs Max<br>256GB<br>LKR 28,500</div>
+
+<div class="product" onclick="select('iPhone 11',30500)">iPhone 11<br>128GB<br>LKR 30,500</div>
+
+<div class="product" onclick="select('iPhone 11 Pro',35500)">iPhone 11 Pro<br>128GB<br>LKR 35,500</div>
+
+<div class="product" onclick="select('iPhone 11 Pro Max',40500)">iPhone 11 Pro Max<br>256GB<br>LKR 40,500</div>
+
+<div class="product" onclick="select('iPhone 12',45500)">iPhone 12<br>128GB<br>LKR 45,500</div>
+
+<div class="product" onclick="select('iPhone 12 Pro',50500)">iPhone 12 Pro<br>128GB<br>LKR 50,500</div>
+
+<div class="product" onclick="select('iPhone 12 Pro Max',55000)">iPhone 12 Pro Max<br>256GB<br>LKR 55,500</div>
+
+<div class="product" onclick="select('iPhone 13',60500)">iPhone 13<br>128GB<br>LKR 60,500</div>
+
+<div class="product" onclick="select('iPhone 13 Pro',65500)">iPhone 13 Pro<br>128GB<br>LKR 65,500</div>
+
+<div class="product" onclick="select('iPhone 13 Pro Max',70500)">iPhone 13 Pro Max<br>256GB<br>LKR 70,500</div>
+
+</div>
+
+<!-- PAGE 2 ORDER -->
+<div class="page" id="page2">
+
+<div style="padding:10px">
+
+<h3 id="selected"></h3>
+
+<input id="name" placeholder="Name">
+<input id="address" placeholder="Address">
+<input id="town" placeholder="Town">
+<input id="phone" placeholder="Phone Number">
+
+<button onclick="next()">SEND ORDER</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 OPTIONS -->
+<div class="page" id="page3">
+
+<div style="padding:10px">
+
+<h3>HOW TO BUY</h3>
+
+<button class="shop" onclick="shop()">SHOP COME & BUY</button>
+<button class="bank" onclick="bank()">BANK DEPOSIT & BUY</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 BANK -->
+<div class="page" id="page4">
+
+<div style="padding:10px">
+
+<h3>🏦 BANK DETAILS</h3>
+
+<p>COMMERCIAL BANK</p>
+<p>Account: 8012124820</p>
+<p>Name: DEVI D.I</p>
+<p>Branch: KILINOCHCHI</p>
+<p>eZ Cash: 0773624525</p>
+
+<h3 id="total"></h3>
+
+<button class="bank" onclick="send()">OK I PAY SEND ORDER</button>
+
+</div>
+
+</div>
+
+<script>
+
+let phone="";
+let price=0;
+
+/* splash */
+setTimeout(()=>{
+document.getElementById("splash").style.display="none";
+},2500);
+
+function show(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+function select(name,pr){
+phone=name;
+price=pr;
+
+document.getElementById("selected").innerHTML=name+" - Rs."+pr;
+show("page2");
+}
+
+function next(){
+show("page3");
+}
+
+function shop(){
+window.open("https://share.google/YFLSmOYKBLV9oej5s","_blank");
+}
+
+function bank(){
+document.getElementById("total").innerHTML=
+"TOTAL = Rs."+(price+500);
+show("page4");
+}
+
+function send(){
+
+let name=document.getElementById("name").value;
+let address=document.getElementById("address").value;
+let town=document.getElementById("town").value;
+let phoneNum=document.getElementById("phone").value;
+
+let total=price+500;
+
+let msg=
+"NEW ORDER%0A"+
+"Phone: "+phone+"%0A"+
+"Name: "+name+"%0A"+
+"Address: "+address+"%0A"+
+"Town: "+town+"%0A"+
+"Phone: "+phoneNum+"%0A"+
+"Total: "+total;
+
+window.open("https://wa.me/94773624525?text="+msg);
+
+}
+
+</script>
+
+</body>
+</html>
